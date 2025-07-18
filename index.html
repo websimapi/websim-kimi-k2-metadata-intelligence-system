@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimi K2 Metadata Intelligence System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="kimi-brand">Kimi K2</span>
+                    <span class="subtitle">Metadata Intelligence Engine</span>
+                </h1>
+                <div class="status-indicators">
+                    <div id="ai-status" class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">AI Ready</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-container">
+            <div class="control-panel">
+                <div class="input-section">
+                    <label class="label">Category Selection</label>
+                    <select id="category-select" class="select-input">
+                        <option value="websim">WebSim Projects</option>
+                        <option value="code">Code Repositories</option>
+                        <option value="design">Design Systems</option>
+                        <option value="api">API Endpoints</option>
+                    </select>
+                </div>
+
+                <div class="input-section">
+                    <label class="label">Record Limit</label>
+                    <input type="range" id="record-limit" min="10" max="10000" value="1000" class="range-input">
+                    <span id="limit-value" class="range-value">1000</span>
+                </div>
+
+                <div class="input-section">
+                    <label class="label">Prompt Complexity</label>
+                    <select id="complexity-select" class="select-input">
+                        <option value="simple">Simple</option>
+                        <option value="moderate" selected>Moderate</option>
+                        <option value="complex">Complex</option>
+                        <option value="maximal">Maximal</option>
+                    </select>
+                </div>
+
+                <button id="generate-btn" class="generate-btn">
+                    <span class="btn-text">Generate Intelligence</span>
+                    <span class="loading-spinner"></span>
+                </button>
+            </div>
+
+            <div class="workspace">
+                <div class="metadata-panel">
+                    <h3>Metadata Explorer</h3>
+                    <div id="metadata-display" class="metadata-content">
+                        <div class="placeholder">
+                            <div class="placeholder-icon">📊</div>
+                            <p>Select a category and generate intelligence</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prompt-panel">
+                    <h3>AI-Generated Prompts</h3>
+                    <div id="prompt-display" class="prompt-content">
+                        <div class="placeholder">
+                            <div class="placeholder-icon">🤖</div>
+                            <p>Generate prompts from metadata</p>
+                        </div>
+                    </div>
+                    <button id="regenerate-prompt" class="secondary-btn" disabled>Regenerate</button>
+                </div>
+
+                <div class="webgen-panel">
+                    <h3>Web Experience Generator</h3>
+                    <div id="webgen-display" class="webgen-content">
+                        <div class="placeholder">
+                            <div class="placeholder-icon">🌐</div>
+                            <p>Use prompts to generate web experiences</p>
+                        </div>
+                    </div>
+                    <button id="generate-web" class="primary-btn" disabled>Generate Web Experience</button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h3>Generated Output</h3>
+                <div id="results-container" class="results-container">
+                    <div class="placeholder">
+                        <div class="placeholder-icon">✨</div>
+                        <p>Generated experiences will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Advanced Settings</h2>
+                <div class="setting-group">
+                    <label>AI Model Temperature</label>
+                    <input type="range" min="0" max="1" step="0.1" value="0.7" id="temp-slider">
+                </div>
+                <div class="setting-group">
+                    <label>Max Tokens</label>
+                    <input type="number" min="100" max="8000" value="2000" id="max-tokens">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.158.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.158.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
